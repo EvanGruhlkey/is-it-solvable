@@ -1,10 +1,46 @@
-### Is chess solvable?
+## Is chess solvable?
 
 As of now, only on smaller boards.
 
 But how far can we go?
 
-### Results
+## Closed-Form Solutions
+
+Can we determine the outcome of a game without exploring every reachable position?
+
+| Board                          | Variants Proven |
+| ------------------------------ | --------------- |
+| [1×n](solutions/1xn/README.md) | 1/2             |
+| [2×n](solutions/2xn/README.md) | 4/4             |
+| 3×n                            | 0               |
+| 4×n                            | 0               |
+| ⋮                              | ⋮               |
+| 8×n                            | 0               |
+
+### 1×n Variants
+
+| Variant                                            | Original Board | Outcome                                         | Status |
+| -------------------------------------------------- | -------------- | ----------------------------------------------- | ------ |
+| [Gardner's Chess](solutions/1xn/README.md)         | 1×8            | White wins if $n \in \{6,8\}$, otherwise a draw | Proven |
+| [Doc Pop's Chess](https://docpop.itch.io/1d-chess) | 1×16           | Unknown                                         | Open   |
+
+### 2×n Variants
+
+Each player starts with a king and one additional piece.
+
+| Variant                                         | Valid Lengths | Outcome | Status |
+| ----------------------------------------------- | ------------- | ------- | ------ |
+| [King + Rook](solutions/2xn/rook/README.md)     | $n \geq 3$    | Draw    | Proven |
+| [King + Knight](solutions/2xn/knight/README.md) | $n \geq 4$    | Draw    | Proven |
+| [King + Bishop](solutions/2xn/bishop/README.md) | $n \geq 3$    | Draw    | Proven |
+| [King + Queen](solutions/2xn/queen/README.md)   | $n \geq 3$    | Draw    | Proven |
+
+All proven results hold for arbitrarily large finite boards.
+
+## Some Results
+
+Individual boards solved through exhaustive state-space exploration
+and retrograde analysis.
 
 | Board | Reachable Positions | Outcome | Mate (Plies) |
 | ----- | ------------------: | ------- | -----------: |
@@ -19,7 +55,7 @@ But how far can we go?
 | 3×3   |              36,360 | White   |            1 |
 | 3×4   |             589,128 | Draw    |            — |
 
-Results apply to the configured starting positions and variant rules
+Board dimensions are expressed as files × ranks
 
 ## Controls
 

@@ -2,11 +2,11 @@
 
 **White wins exactly when $n = 6$ or $n = 8$.** Every other legal starting position in this family is a draw. Black never has a forced win.
 
-The boards below run from 1 × 4 to 1 × 9, top to bottom. White wins on the third and fifth rows.
+The boards below run from 1 × 4 to 1 × 9, left to right. White wins on the third and fifth boards.
 
 ![Starting boards for lengths 4 through 9](assets/small.svg)
 
-White moves first. Count squares from White’s end, starting at 1. A king steps one square, a knight jumps exactly two, and a rook slides along an unobstructed line. A move cannot capture a king or leave its own king in check. Stalemate and infinite play are draws. There is no move clock.
+White moves first. The only file is a. Rank 1 is at the bottom and rank n at the top. Position strings list the squares from a1 upward. A king steps one square, a knight jumps exactly two, and a rook slides along an unobstructed line. A move cannot capture a king or leave its own king in check. Stalemate and infinite play are draws. There is no move clock.
 
 ## Why start at 3?
 
@@ -80,7 +80,7 @@ Black chooses the longest line, so the knight opening takes $2+\max\{3,5,9\}=11$
 <details>
 <summary>Play through all 11 plies of one optimal game on 1 × 8</summary>
 
-Read from top to bottom, starting with the initial position. Each row after the first shows one more ply.
+Read left to right across the first six boards, then continue on the next row. Each board after the first shows one more ply.
 
 ![All twelve positions from the eight-square start through White’s final rook capture on 5.](assets/line.svg)
 
@@ -102,7 +102,7 @@ Why does the argument start at 9? A knight on 6 attacks square 8. On the eight-s
 
 ![The knight on 6 attacks the king on 8 but misses the king on 9.](assets/reach.svg)
 
-Black can now keep the game within three positions unless White gives up the rook. The diagram shows positions A, B and C from top to bottom on length 9. On longer boards the black king stays on $n$ and its knight moves between $n-1$ and $n-3$.
+Black can now keep the game within three positions unless White gives up the rook. The diagram shows positions A, B and C from left to right on length 9. On longer boards the black king stays on $n$ and its knight moves between $n-1$ and $n-3$.
 
 ![Three positions with White to move. A has White’s king on 1 and rook on 3. B moves the king to 2. C moves the rook to 2.](assets/cycle.svg)
 
