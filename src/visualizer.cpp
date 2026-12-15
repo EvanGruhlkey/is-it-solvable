@@ -11,6 +11,11 @@
 #define NANOSVGRAST_IMPLEMENTATION
 #include "nanosvgrast.h"
 
+constexpr int HEADER_HEIGHT = 40;
+constexpr int TILE_SIZE = 80;
+constexpr int BOARD_PADDING = 12;
+constexpr int MIN_WINDOW_WIDTH = 120;
+
 Texture2D loadPiece(const char* path) {
     NSVGimage* svg = nsvgParseFromFile(path, "px", 96);
 
@@ -31,17 +36,22 @@ Texture2D loadPiece(const char* path) {
     float scale = size / std::max(svg->width, svg->height);
 
     nsvgRasterize(
-        rasterizer, svg,
+        rasterizer,
+        svg,
         (size - svg->width * scale) / 2,
         (size - svg->height * scale) / 2,
         scale,
         pixels.data(),
-        size, size, size * 4
+        size,
+        size,
+        size * 4
     );
 
     Image image{
         pixels.data(),
-        size, size, 1,
+        size,
+        size,
+        1,
         PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
     };
 
@@ -52,22 +62,45 @@ Texture2D loadPiece(const char* path) {
 
     return texture;
 }
+
+int windowWidth(const Board& board) {
+    return std::max(
+        MIN_WINDOW_WIDTH,
+        board.width * TILE_SIZE + 2 * BOARD_PADDING
+    );
+}
+
+int windowHeight(const Board& board) {
+    return board.height * TILE_SIZE +
+           HEADER_HEIGHT +
+           2 * BOARD_PADDING;
+}
+
 void drawBoard(
     const Board& board,
     const std::array<Texture2D, 7>& textures
 ) {
-    int cell = std::min(
-        480 / board.width,
-        480 / board.height
-    );
+    int cell = std::min({
+        TILE_SIZE,
+        (GetScreenWidth() - 2 * BOARD_PADDING) / board.width,
+        (GetScreenHeight() - HEADER_HEIGHT -
+            2 * BOARD_PADDING) / board.height
+    });
 
-    int startX = 40 + (480 - board.width * cell) / 2;
-    int startY = 100 + (480 - board.height * cell) / 2;
+    if (cell <= 0) return;
+
+    int startX =
+        (GetScreenWidth() - board.width * cell) / 2;
+
+    int startY = HEADER_HEIGHT +
+        (GetScreenHeight() - HEADER_HEIGHT -
+         board.height * cell) / 2;
 
     for (int y = 0; y < board.height; y++) {
         for (int x = 0; x < board.width; x++) {
 
             int screenX = startX + x * cell;
+
             int screenY = startY +
                 (board.height - 1 - y) * cell;
 
@@ -76,8 +109,11 @@ void drawBoard(
                 : Color{220, 228, 232, 255};
 
             DrawRectangle(
-                screenX, screenY,
-                cell, cell, color
+                screenX,
+                screenY,
+                cell,
+                cell,
+                color
             );
 
             Piece piece = board.squares[
@@ -87,24 +123,38 @@ void drawBoard(
             if (piece == Piece::Empty) continue;
 
             int id = static_cast<int>(piece);
+
             Texture2D texture = textures[id];
 
             if (texture.id == 0) {
                 const char symbols[] = ".KNRknr";
                 char label[] = {symbols[id], '\0'};
 
-                DrawText(label, screenX + cell / 3,
-                         screenY + cell / 3,
-                         cell / 3, BLACK);
+                DrawText(
+                    label,
+                    screenX + cell / 3,
+                    screenY + cell / 3,
+                    cell / 3,
+                    DARKGRAY
+                );
+
                 continue;
             }
 
             DrawTexturePro(
                 texture,
-                {0, 0, (float)texture.width,
-                       (float)texture.height},
-                {(float)screenX, (float)screenY,
-                 (float)cell, (float)cell},
+                {
+                    0,
+                    0,
+                    (float)texture.width,
+                    (float)texture.height
+                },
+                {
+                    (float)screenX,
+                    (float)screenY,
+                    (float)cell,
+                    (float)cell
+                },
                 {0, 0},
                 0,
                 WHITE
@@ -112,11 +162,21 @@ void drawBoard(
         }
     }
 }
+
 void runVisualizer(const std::vector<Board>& boards) {
     if (boards.empty()) return;
 
-    InitWindow(960, 680, "Chess Frontier");
-    SetTargetFPS(30);
+    InitWindow(
+        windowWidth(boards[0]),
+        windowHeight(boards[0]),
+        TextFormat(
+            "%d x %d",
+            boards[0].width,
+            boards[0].height
+        )
+    );
+
+    SetTargetFPS(60);
 
     std::array<Texture2D, 7> textures{};
 
@@ -135,17 +195,36 @@ void runVisualizer(const std::vector<Board>& boards) {
     }
 
     size_t index = 0;
+
     Explorer explorer(boards[index]);
 
     bool running = true;
     bool autoAdvance = true;
-    int speed = 1;
+
+    double speed = 5.0;
+    double stepCredit = 0.0;
     double completedAt = -1;
 
     auto changeBoard = [&](size_t next) {
         index = next;
+
         explorer = Explorer(boards[index]);
+
         completedAt = -1;
+        stepCredit = 0.0;
+
+        SetWindowSize(
+            windowWidth(boards[index]),
+            windowHeight(boards[index])
+        );
+
+        SetWindowTitle(
+            TextFormat(
+                "%d x %d",
+                boards[index].width,
+                boards[index].height
+            )
+        );
     };
 
     while (!WindowShouldClose()) {
@@ -159,15 +238,17 @@ void runVisualizer(const std::vector<Board>& boards) {
         }
 
         if (IsKeyPressed(KEY_UP)) {
-            speed = std::min(speed * 10, 1000);
+            speed = std::min(speed * 2.0, 30000.0);
         }
 
         if (IsKeyPressed(KEY_DOWN)) {
-            speed = std::max(speed / 10, 1);
+            speed = std::max(speed / 2.0, 0.25);
         }
 
         if (IsKeyPressed(KEY_RIGHT)) {
-            changeBoard((index + 1) % boards.size());
+            changeBoard(
+                (index + 1) % boards.size()
+            );
         }
 
         if (IsKeyPressed(KEY_LEFT)) {
@@ -176,77 +257,77 @@ void runVisualizer(const std::vector<Board>& boards) {
             );
         }
 
+        if (IsKeyPressed(KEY_R)) {
+            changeBoard(index);
+        }
+
+        if (IsKeyPressed(KEY_N)) {
+            running = false;
+            stepCredit = 0.0;
+            explorer.step();
+        }
+
         if (running) {
-            for (int i = 0; i < speed; i++) {
-                if (!explorer.step()) break;
+            stepCredit += GetFrameTime() * speed;
+
+            stepCredit = std::min(stepCredit, 1000.0);
+
+            while (stepCredit >= 1.0) {
+                if (!explorer.step()) {
+                    stepCredit = 0.0;
+                    break;
+                }
+
+                stepCredit -= 1.0;
             }
         }
 
         bool stopped =
-            explorer.finished() || explorer.limitReached;
+            explorer.finished() ||
+            explorer.limitReached;
 
         if (stopped && completedAt < 0) {
             completedAt = GetTime();
         }
 
-        if (running && autoAdvance && stopped &&
+        if (running &&
+            autoAdvance &&
+            stopped &&
             GetTime() - completedAt > 2.0 &&
             index + 1 < boards.size()) {
+
             changeBoard(index + 1);
         }
 
         size_t displayed = explorer.expanded > 0
-            ? explorer.expanded - 1 : 0;
+            ? explorer.expanded - 1
+            : 0;
 
         const Board& board = explorer.positions[displayed];
 
         BeginDrawing();
 
-        ClearBackground({24, 28, 32, 255});
+        ClearBackground({240, 240, 240, 255});
 
-        DrawText("CHESS FRONTIER", 40, 30, 28, WHITE);
+        const char* dimensions = TextFormat(
+            "%d x %d",
+            board.width,
+            board.height
+        );
+
+        int fontSize = 20;
+
+        int textWidth = MeasureText(dimensions, fontSize);
+
+        DrawText(
+            dimensions,
+            (GetScreenWidth() - textWidth) / 2,
+            (HEADER_HEIGHT - fontSize) / 2,
+            fontSize,
+            DARKGRAY
+        );
 
         drawBoard(board, textures);
-
-        DrawText(
-            TextFormat("%dx%d Chess", board.width, board.height),
-            560, 110, 32, WHITE
-        );
-
-        DrawText("Discovered positions", 560, 180, 20, GRAY);
-
-        DrawText(
-            TextFormat("%zu", explorer.positions.size()),
-            560, 210, 42, WHITE
-        );
-
-        DrawText("Expanded positions", 560, 280, 20, GRAY);
-
-        DrawText(
-            TextFormat("%zu", explorer.expanded),
-            560, 310, 32, WHITE
-        );
-
-        DrawText(
-            explorer.limitReached ? "LIMIT REACHED" :
-            explorer.finished() ? "GRAPH COMPLETE" :
-            running ? "EXPLORING" : "PAUSED",
-            560, 385, 22, SKYBLUE
-        );
-
-        DrawText("Outcome: Not calculated",
-                 560, 430, 20, GRAY);
-
-        DrawText(
-            TextFormat("Steps per frame: %d", speed),
-            560, 470, 20, GRAY
-        );
-
-        DrawText("Space: Pause | Left/Right: Board",
-                 40, 610, 18, LIGHTGRAY);
-
-        DrawText("Up/Down: Speed | A: Auto advance",
-                 40, 640, 18, LIGHTGRAY);
 
         EndDrawing();
     }
