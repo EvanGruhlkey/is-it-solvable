@@ -1,9 +1,11 @@
 #include "visualizer.hpp"
 #include "explorer.hpp"
+#include "solver.hpp"
 #include "raylib.h"
 
 #include <array>
 #include <algorithm>
+#include <iostream>
 
 #define NANOSVG_IMPLEMENTATION
 #include "nanosvg.h"
@@ -286,7 +288,40 @@ void runVisualizer(const std::vector<Board>& boards) {
             explorer.finished() ||
             explorer.limitReached;
 
+        // Solve the complete graph and print the results.
         if (stopped && completedAt < 0) {
+
+            const Board& start = boards[index];
+
+            std::cout << "\nBoard: "
+                      << start.width << "x"
+                      << start.height << "\n";
+
+            std::cout << "Positions: "
+                      << explorer.positions.size() << "\n";
+
+            if (explorer.finished()) {
+
+                Solution solution = solveGraph(explorer);
+
+                std::cout << "Outcome: "
+                          << outcomeName(
+                              solution.outcomes[0],
+                              start.whiteToMove
+                          ) << "\n";
+
+                if (solution.mateDistance[0] >= 0) {
+                    std::cout << "Distance to mate: "
+                              << solution.mateDistance[0]
+                              << " half-moves\n";
+                }
+
+            } else {
+                std::cout << "Outcome: Unresolved\n";
+            }
+
+            std::cout << std::endl;
+
             completedAt = GetTime();
         }
 
