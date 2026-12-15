@@ -15,10 +15,14 @@ enum class Piece : uint8_t {
 };
 
 struct Board {
-    int width;
-    int height;
+    int width;   // Files, left to right from a
+    int height;  // Ranks, bottom to top from 1
     std::vector<Piece> squares;
     bool whiteToMove = true;
+
+    // Zero-based coordinates. a1 is the first stored square.
+    int index(int file, int rank) const { return rank * width + file; }
+    int screenRow(int rank) const { return height - 1 - rank; }
 };
 
 Board createBoard(int width, int height,

@@ -8,7 +8,8 @@ Board createBoard(int width, int height,
                   std::string_view position) {
     Board board{width, height, {}, true};
 
-    if (position.size() != width * height) {
+    if (width <= 0 || height <= 0 ||
+        position.size() != static_cast<size_t>(width) * height) {
         throw std::invalid_argument("Invalid board size");
     }
 
@@ -29,17 +30,11 @@ void printBoard(const Board& board) {
     std::cout << "\nBoard: " << board.width
               << "x" << board.height << "\n";
 
-    for (int y = board.height - 1; y >= 0; y--) {
-        for (int x = 0; x < board.width; x++) {
-
-            int index = y * board.width + x;
-            Piece piece = board.squares[index];
-
-            std::cout << "["
-                      << symbols[static_cast<int>(piece)]
-                      << "]";
+    for (int rank = board.height - 1; rank >= 0; --rank) {
+        for (int file = 0; file < board.width; ++file) {
+            const Piece piece = board.squares[board.index(file, rank)];
+            std::cout << "[" << symbols[static_cast<int>(piece)] << "]";
         }
-
         std::cout << "\n";
     }
 }

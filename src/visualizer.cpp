@@ -98,15 +98,15 @@ void drawBoard(
         (GetScreenHeight() - HEADER_HEIGHT -
          board.height * cell) / 2;
 
-    for (int y = 0; y < board.height; y++) {
-        for (int x = 0; x < board.width; x++) {
+    for (int rank = 0; rank < board.height; ++rank) {
+        for (int file = 0; file < board.width; ++file) {
 
-            int screenX = startX + x * cell;
+            int screenX = startX + file * cell;
 
             int screenY = startY +
-                (board.height - 1 - y) * cell;
+                board.screenRow(rank) * cell;
 
-            Color color = (x + y) % 2 == 0
+            Color color = (file + rank) % 2 == 0
                 ? Color{113, 139, 155, 255}
                 : Color{220, 228, 232, 255};
 
@@ -119,7 +119,7 @@ void drawBoard(
             );
 
             Piece piece = board.squares[
-                y * board.width + x
+                board.index(file, rank)
             ];
 
             if (piece == Piece::Empty) continue;
