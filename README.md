@@ -10,7 +10,7 @@ Can we determine the outcome of a game without exploring every reachable positio
 
 | Board                          | Variants Proven |
 | ------------------------------ | --------------- |
-| [1×n](solutions/1xn/README.md) | 1/2             |
+| [1×n](solutions/1xn/README.md) | 2/2             |
 | [2×n](solutions/2xn/README.md) | 4/4             |
 | 3×n                            | 0               |
 | 4×n                            | 0               |
@@ -21,8 +21,8 @@ Can we determine the outcome of a game without exploring every reachable positio
 
 | Variant                                            | Original Board | Outcome                                         | Status |
 | -------------------------------------------------- | -------------- | ----------------------------------------------- | ------ |
-| [Gardner's Chess](solutions/1xn/README.md)         | 1×8            | White wins if $n \in \{6,8\}$, otherwise a draw | Proven |
-| [Doc Pop's Chess](https://docpop.itch.io/1d-chess) | 1×16           | Unknown                                         | Open   |
+| [Gardner's Chess](solutions/1xn/README.md)         | 1×8            | 	White wins in 11 plies | Proven |
+| [Doc Pop's Chess](https://docpop.itch.io/1d-chess) | 1×16           | 	White wins in 41 plies                                        | Proven   |
 
 ### 2×n Variants
 
@@ -40,7 +40,7 @@ All proven results hold for arbitrarily large finite boards.
 ## Some Results
 
 Individual boards solved through exhaustive state-space exploration
-and retrograde analysis.
+and retrograde analysis. 1xn uses Gardner's variant and 2xn uses King + Rook
 
 | Board | Reachable Positions | Outcome | Mate (Plies) |
 | ----- | ------------------: | ------- | -----------: |

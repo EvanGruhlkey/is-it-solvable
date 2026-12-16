@@ -1,6 +1,6 @@
 # Solving 2 × n chess
 
-White moves first. White starts on rank 1 at the bottom and Black on rank n at the top. Each king starts on file a with its partner on file b. Select a piece for its illustrated proof.
+White moves first. White starts on rank 1 at the bottom and Black on rank n at the top. Each king starts on file a with its partner on file b. Select a piece for its proof.
 
 | Piece | Legal lengths | Perfect play |
 | --- | --- | --- |
