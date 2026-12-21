@@ -21,8 +21,8 @@ Can we determine the outcome of a game without exploring every reachable positio
 
 | Variant                                            | Original Board | Outcome                                         | Status |
 | -------------------------------------------------- | -------------- | ----------------------------------------------- | ------ |
-| [Gardner's Chess](solutions/1xn/README.md)         | 1×8            | 	White wins in 11 plies | Proven |
-| [Doc Pop's Chess](https://docpop.itch.io/1d-chess) | 1×16           | 	White wins in 41 plies                                        | Proven   |
+| [Gardner's Chess](solutions/1xn/gardner/README.md)         | 1×8            | 	White wins in 11 plies | Proven |
+| [Doc Pop's Chess](solutions/1xn/docpop/README.md) | 1×16           | 	White wins in 41 plies                                        | Proven   |
 
 ### 2×n Variants
 
@@ -40,7 +40,7 @@ Each player starts with a king and one additional piece.
 | Variant | Original Board | Outcome | Status |
 | --- | --- | --- | --- |
 | [Glimne’s Microchess](solutions/4xn/microchess/README.md) | 4×5 | Draw | Proven |
-| Silverman’s Chess | 4×5 | na | Open |
+| [Silverman’s Chess](solutions/4xn/silverman/README.md) | 4×5 | Draw | Proven |
 
 Individual variants are solved for their specified starting positions.
 
