@@ -4,5 +4,6 @@ White moves first. The four files are a through d. Rank 1 is at the bottom. Sele
 
 | Variant | Board | Perfect play |
 | --- | --- | --- |
+| [Glimne’s Microchess](microchess/README.md) | 4 × 5 | Draw |
 | [Silverman’s Chess](silverman/README.md) | 4 × 5 | Draw |
-| Glimne’s Microchess | 4 × 5 | na |
+
