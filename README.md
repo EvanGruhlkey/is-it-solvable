@@ -4,7 +4,7 @@ As of now, only on smaller boards.
 
 But how far can we go?
 
-## Closed-Form Solutions
+## Solutions
 
 Can we determine the outcome of a game without exploring every reachable position?
 
@@ -13,7 +13,7 @@ Can we determine the outcome of a game without exploring every reachable positio
 | [1×n](solutions/1xn/README.md) | 2/2             |
 | [2×n](solutions/2xn/README.md) | 4/4             |
 | 3×n                            | 0               |
-| 4×n                            | 0               |
+| [4×n](solutions/4xn/README.md) | 1/2             |
 | ⋮                              | ⋮               |
 | 8×n                            | 0               |
 
@@ -35,7 +35,16 @@ Each player starts with a king and one additional piece.
 | [King + Bishop](solutions/2xn/bishop/README.md) | $n \geq 3$    | Draw    | Proven |
 | [King + Queen](solutions/2xn/queen/README.md)   | $n \geq 3$    | Draw    | Proven |
 
-All proven results hold for arbitrarily large finite boards.
+### 4×n Variants
+
+| Variant | Original Board | Outcome | Status |
+| --- | --- | --- | --- |
+| [Glimne’s Microchess](solutions/4xn/microchess/README.md) | 4×5 | Draw | Proven |
+| Silverman’s Chess | 4×5 | na | Open |
+
+Individual variants are solved for their specified starting positions.
+
+Generalized solutions hold for all valid board lengths.
 
 ## Some Results
 
